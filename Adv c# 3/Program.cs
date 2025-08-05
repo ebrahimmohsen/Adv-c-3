@@ -30,6 +30,11 @@ public static class BookFunctions
     {
         return B.Title;
     }
+
+    internal static string GetBookPrice(Book book)
+    {
+        throw new NotImplementedException();
+    }
 }
 
 
@@ -53,8 +58,19 @@ class Program
             {
                 Console.WriteLine(fPtrA(B));
             }
-
             #endregion
+
+            #region Case b: BCL Delegate Func<Book, string> (GetPrice)
+            Console.WriteLine("\nCase b) BCL Func Delegate:");
+            Func<Book, string> fPtrB = BookFunctions.GetBookPrice;
+            foreach (Book B in books)
+            {
+                Console.WriteLine(fPtrB(B));
+            }
+            #endregion
+
+
+
         }
     }
 }
