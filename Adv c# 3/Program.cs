@@ -21,8 +21,10 @@ namespace Adv_c__3
     }
 
 }
-
 public delegate string BookDelegate_GetTitle(Book B);
+public delegate string BookDelegate_GetISBN(Book B);
+public delegate string BookDelegate_GetDate(Book B);
+
 
 public static class BookFunctions
 {
@@ -31,11 +33,12 @@ public static class BookFunctions
         return B.Title;
     }
 
-    internal static string GetBookPrice(Book book)
+    public static string GetBookPrice(Book B)
     {
-        throw new NotImplementedException();
+        return B.Price.ToString("C");
     }
 }
+
 
 
 class Program
@@ -69,7 +72,17 @@ class Program
             }
             #endregion
 
-
+            #region Case c: Anonymous Method (GetISBN)
+            Console.WriteLine("\nCase c) Anonymous Method:");
+            BookDelegate_GetISBN fPtrC = delegate (Book B)
+            {
+                return B.ISBN;
+            };
+            foreach (Book B in books)
+            {
+                Console.WriteLine(fPtrC(B));
+            }
+            #endregion
 
         }
     }
